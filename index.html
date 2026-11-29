@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Points</title>
+  <meta name="description" content="Un puzzle quotidien de géographie : placez six pays sur un graphique construit à partir de vraies données.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("atlas-points:theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./">
+        <img src="assets/img/icon.svg" alt="" width="32" height="32">
+        <span>Atlas<b>Points</b></span>
+      </a>
+      <nav class="topbar__actions">
+        <button class="ghost" id="btn-help" data-i18n="howToPlay">Comment jouer</button>
+        <button class="ghost" id="btn-stats" data-i18n="stats">Statistiques</button>
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button data-lang="fr">FR</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <button class="icon" id="btn-theme" aria-label="Thème" title="Thème">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="intro__nav">
+        <button class="icon" id="btn-prev" aria-label="Puzzle précédent">‹</button>
+        <h1 id="puzzle-title">Atlas Points</h1>
+        <button class="icon" id="btn-next" aria-label="Puzzle suivant">›</button>
+      </div>
+      <p class="meta">
+        <span id="puzzle-date"></span>
+        <span class="tag" id="puzzle-difficulty"></span>
+      </p>
+    </section>
+
+    <section class="card chart-card">
+      <div id="chart" class="chart" aria-live="polite"></div>
+    </section>
+
+    <p class="hint" id="instructions"></p>
+
+    <section class="tray" id="tray" aria-label="Pays à placer"></section>
+
+    <div class="actions">
+      <button class="primary" id="btn-submit" disabled></button>
+      <span class="counter" id="counter"></span>
+    </div>
+    <p class="keyboard" id="keyboard-help"></p>
+
+    <section class="card results" id="results" hidden>
+      <div class="results__head">
+        <div>
+          <p class="results__label" data-i18n="yourScore">Votre score</p>
+          <p class="results__score"><span id="score-value">0</span><small>/100</small></p>
+        </div>
+        <button class="primary" id="btn-share" data-i18n="share">Partager</button>
+      </div>
+      <table class="results__table">
+        <thead>
+          <tr>
+            <th data-i18n="country">Pays</th>
+            <th id="th-x"></th>
+            <th id="th-y"></th>
+            <th data-i18n="points">Points</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <p class="sources" id="sources"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span data-i18n="footerData">Données : Our World in Data (CC BY 4.0)</span>
+      <a href="https://github.com/iamjaypi/first-project-with-claude" data-i18n="sourceCode">Code source</a>
+    </div>
+  </footer>
+
+  <dialog id="dlg-help" class="dialog">
+    <form method="dialog">
+      <h2 data-i18n="howToPlay">Comment jouer</h2>
+      <div id="help-body"></div>
+      <button class="primary" data-i18n="close">Fermer</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-stats" class="dialog">
+    <form method="dialog">
+      <h2 data-i18n="stats">Statistiques</h2>
+      <div class="stats" id="stats-body"></div>
+      <button class="primary" data-i18n="close">Fermer</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
